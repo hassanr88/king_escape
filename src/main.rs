@@ -1,7 +1,7 @@
 /*
 By: Hassan Rana
-Date: 2026-12-01
-Program Details: A king that esacpes from the maze automatically when the enter button is clicked.
+Date: Dec 2 2026
+Program Details: king run through maze and turn before wall.
 */
 
 mod modules;
@@ -62,7 +62,7 @@ async fn main() {
     walls.push(StillImage::new("assets/end.png", 70.0, 59.0, 20.0, 541.0, true, 1.0).await);
 
     let mut king = StillImage::new("assets/king.png", 40.0, 40.0, 10.0, 10.0, true, 1.0).await;
-
+    let mut m_count = 0;
     loop {
         clear_background(BLUE);
         if is_key_down(KeyCode::Enter) {
@@ -70,10 +70,94 @@ async fn main() {
         }
 
         if king_run {
-            let mut pos = king.pos();
-            pos.x += 1.0;
-            king.set_position(pos);
+            if m_count == 0 {
+                if king.get_x() < 270.0 {
+                    king.set_x(king.get_x() + 3.0);
+                } else {
+                    m_count = 1;
+                }
+            } else if m_count == 1 {
+                if king.get_y() < 160.0 {
+                    king.set_y(king.get_y() + 3.0);
+                } else {
+                    m_count = 2;
+                }
+            } else if m_count == 2 {
+                if king.get_x() > 60.0 {
+                    king.set_x(king.get_x() - 3.0);
+                } else {
+                    m_count = 3;
+                }
+            } else if m_count == 3 {
+                if king.get_y() < 250.0 {
+                    king.set_y(king.get_y() + 3.0);
+                } else {
+                    m_count = 4;
+                }
+            } else if m_count == 4 {
+                if king.get_x() < 380.0 {
+                    king.set_x(king.get_x() + 3.0);
+                } else {
+                    m_count = 5;
+                }
+            } else if m_count == 5 {
+                if king.get_y() > 55.0 {
+                    king.set_y(king.get_y() - 3.0);
+                } else {
+                    m_count = 6;
+                }
+            } else if m_count == 6 {
+                if king.get_x() < 590.0 {
+                    king.set_x(king.get_x() + 3.0);
+                } else {
+                    m_count = 7;
+                }
+            } else if m_count == 7 {
+                if king.get_y() < 120.0 {
+                    king.set_y(king.get_y() + 3.0);
+                } else {
+                    m_count = 8;
+                }
+            } else if m_count == 8 {
+                if king.get_x() > 440.0 {
+                    king.set_x(king.get_x() - 3.0);
+                } else {
+                    m_count = 9;
+                }
+            } else if m_count == 9 {
+                if king.get_y() < 502.0 {
+                    king.set_y(king.get_y() + 3.0);
+                } else {
+                    m_count = 10;
+                }
+            } else if m_count == 10 {
+                if king.get_x() > 338.0 {
+                    king.set_x(king.get_x() - 3.0);
+                } else {
+                    m_count = 11;
+                }
+            } else if m_count == 11 {
+                if king.get_y() > 390.0 {
+                    king.set_y(king.get_y() - 3.0);
+                } else {
+                    m_count = 12;
+                }
+            } else if m_count == 12 {
+                if king.get_x() > 50.0 {
+                    king.set_x(king.get_x() - 3.0);
+                } else {
+                    m_count = 13;
+                }
+            } else if m_count == 13 {
+                if king.get_y() < 540.0 {
+                    king.set_y(king.get_y() + 3.0);
+                } else {
+                    m_count = 14;
+                    
+                }
+            }
         }
+
         //Draw all walls and the king after updating the king's position
         for wall in &walls {
             wall.draw();
